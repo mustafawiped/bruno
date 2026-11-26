@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno tasarım panosu</title>
+<!-- Bu pano bir maket. Uygulamada fontlar Fontsource ile kendi sunucumuzdan gelir (KVKK). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turkuaz-50:#E7FAF7; --turkuaz-100:#C6F1EA; --turkuaz-300:#72DFCF; --turkuaz-500:#1CC8B4; --turkuaz-600:#12A897; --turkuaz-700:#0B8478; --turkuaz-900:#064A44;
+  --bal-50:#FFF7E1; --bal-100:#FFE8AE; --bal-300:#FFCF5C; --bal-500:#FFB627; --bal-600:#E89B0C; --bal-700:#A86F00; --bal-900:#5A3B00;
+  --mercan-50:#FFEEEC; --mercan-100:#FFD4CF; --mercan-300:#FF978E; --mercan-500:#FF5A4E; --mercan-600:#E23E33; --mercan-700:#B3261C; --mercan-900:#5E1009;
+  --sis-0:#FFFFFF; --sis-50:#F2F7F6; --sis-100:#E4EEEC; --sis-200:#D1E0DD; --sis-300:#B3C8C4; --sis-500:#5A7471; --sis-700:#35514F; --ink:#0E2F35;
+  --font-display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-text:"Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:"Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1); --ease-back:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--font-text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 32px/1 var(--font-display);letter-spacing:-.04em}
+.logo svg{width:42px;height:42px}
+.top-meta{color:var(--sis-500);font-size:14px;text-align:right}
+
+section{padding:64px 0 0}
+.sec-head{max-width:660px;margin-bottom:28px}
+.sec-head h2{font-size:36px;line-height:1.1;font-weight:700}
+.sec-head p{margin-top:10px;color:var(--sis-700);font-size:18px}
+@media (max-width:640px){.sec-head h2{font-size:24px}.sec-head p{font-size:16px}section{padding-top:44px}}
+
+/* ---------- Stage ---------- */
+.stage{background:var(--sis-50);border-radius:32px;padding:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+@media (max-width:920px){.stage{grid-template-columns:1fr;padding:24px 18px;gap:24px}}
+.stage-bruno{display:flex;flex-direction:column;align-items:center;min-height:560px;justify-content:flex-end}
+@media (max-width:920px){.stage-bruno{min-height:0}}
+.stage-bruno .host{width:min(100%,370px)}
+.bruno,.bruno *{animation-play-state:var(--play,running)}
+.ai-demo code{font-family:var(--font-mono);font-size:.95em;color:var(--turkuaz-700)}
+.role{font:700 14px/1 var(--font-display);color:var(--turkuaz-900);background:var(--turkuaz-100);padding:8px 12px;border-radius:999px;margin-bottom:12px}
+.bubble{position:relative;background:#fff;border:2px solid var(--sis-200);border-radius:20px;padding:14px 18px;box-shadow:0 2px 0 var(--sis-200);max-width:340px;width:100%;min-height:78px;margin-bottom:14px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:16px;height:16px;background:#fff;border-right:2px solid var(--sis-200);border-bottom:2px solid var(--sis-200);transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:4px}
+.bubble .en{font:600 19px/1.35 var(--font-text)}
+.bubble .tr{font-size:15px;line-height:1.45;color:var(--sis-700);margin-top:4px}
+.bubble .en[hidden]+.tr{margin-top:0;font-size:17px;color:var(--ink)}
+
+.ctl h2{font-size:56px;line-height:.98;font-weight:800;letter-spacing:-.03em}
+.ctl .lede{font-size:18px;color:var(--sis-700);margin-top:14px;max-width:52ch}
+@media (max-width:640px){.ctl h2{font-size:40px}.ctl .lede{font-size:16px}}
+.ctl-group{margin-top:24px}
+.ctl-group h3{font:700 16px/1.2 var(--font-display);margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 15px/1 var(--font-display);background:#fff;border:2px solid var(--sis-200);box-shadow:0 2px 0 var(--sis-200);border-radius:12px;padding:10px 12px 9px;cursor:pointer;transition:transform .22s var(--ease-back),box-shadow .22s var(--ease-back),background-color .15s,border-color .15s,color .15s}
+.seg button:active{transform:translateY(2px);box-shadow:0 0 0 var(--sis-200);transition-duration:60ms}
+.seg button[aria-pressed="true"]{background:var(--turkuaz-50);border-color:var(--turkuaz-500);box-shadow:0 2px 0 var(--turkuaz-500);color:var(--turkuaz-900)}
+.seg button:focus-visible,.btn:focus-visible,.choice:focus-visible,.chip:focus-visible,.pill:focus-visible,.node button:focus-visible{outline:3px solid var(--turkuaz-300);outline-offset:2px}
+
+.ai-demo{margin-top:24px;background:#fff;border:2px solid var(--sis-200);border-radius:20px;padding:16px}
+.ai-demo h3{font:700 16px/1.2 var(--font-display)}
+.ai-demo .hint{font-size:14px;color:var(--sis-700);margin-top:4px}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-user{margin-top:12px;align-self:flex-end;background:var(--turkuaz-50);border:2px solid var(--turkuaz-100);color:var(--turkuaz-900);border-radius:16px 16px 4px 16px;padding:10px 14px;font:600 16px/1.35 var(--font-text);width:fit-content;margin-left:auto}
+.ai-json{font:400 13px/1.55 var(--font-mono);background:var(--ink);color:#CDEDE8;border-radius:14px;padding:12px 14px;margin-top:12px;white-space:pre;overflow:auto;min-height:48px}
+
+/* ---------- Bruno ---------- */
+.bruno{display:block;width:100%;height:auto;overflow:visible}
+.bruno .b-fig,.bruno .b-head,.bruno .b-arm,.bruno .b-ear,.bruno .b-brow,.bruno .b-eye-open,.bruno .b-pupil,.bruno .m,.bruno .b-shadow,.bruno .fx-puff circle{transform-box:view-box}
+.bruno .b-fig{transform-origin:120px 250px;animation:b-breathe 3.6s var(--ease-io) infinite}
+.bruno .b-shadow{fill:#0E2F35;opacity:.1;transform-origin:120px 251px}
+.bruno .b-head{transform-origin:120px 166px;transition:transform .4s var(--ease-back)}
+.bruno .b-arm-l{transform-origin:76px 170px;transition:transform .4s var(--ease-back)}
+.bruno .b-arm-r{transform-origin:164px 170px;transition:transform .4s var(--ease-back)}
+.bruno .b-ear-l{transform-origin:72px 72px;transition:transform .35s var(--ease-back)}
+.bruno .b-ear-r{transform-origin:168px 72px;transition:transform .35s var(--ease-back)}
+.bruno .b-brow{fill:none;stroke:#6B3F1F;stroke-width:4.2;stroke-linecap:round;transition:transform .25s var(--ease-back)}
+.bruno .b-brow-l{transform-origin:91px 73px}
+.bruno .b-brow-r{transform-origin:149px 73px}
+.bruno .b-eye-l .b-eye-open{transform-origin:92px 96px}
+.bruno .b-eye-r .b-eye-open{transform-origin:148px 96px}
+.bruno .b-eye-open{transition:opacity .1s linear,transform .09s ease-out}
+.bruno .b-pupil{transform:translate(var(--px,0px),var(--py,0px));transition:transform .16s var(--ease-out)}
+.bruno .b-eye-alt,.bruno .m-smile,.bruno .m-wobble,.bruno .m-flat,.bruno .b-mline{fill:none;stroke:#2B1A12;stroke-linecap:round;stroke-linejoin:round}
+.bruno .b-eye-alt{stroke-width:4.6}
+.bruno .m-smile,.bruno .m-wobble,.bruno .m-flat,.bruno .b-mline{stroke-width:3.4}
+.bruno .b-cheek{fill:#FF8F7A;opacity:.5}
+.bruno .b-eye-alt,.bruno .m{opacity:0;transition:opacity .1s linear}
+.bruno .m-smile{opacity:1}
+.bruno .m-open{transform-origin:120px 130px}
+.bruno .m-o{transform-origin:120px 138px}
+.bruno .fx{opacity:0;transition:opacity .2s}
+.bruno .fx-think circle{fill:#fff;stroke:#D1E0DD;stroke-width:2}
+.bruno .fx-zzz text{font:800 17px var(--font-display);fill:var(--turkuaz-700)}
+.bruno .fx-sweat{fill:#8ED6F0}
+.bruno .fx-spark path{fill:var(--bal-500);transform-box:fill-box;transform-origin:center}
+.bruno .fx-zzz text{transform-box:fill-box;transform-origin:center}
+.bruno .fx-puff circle{fill:#fff;stroke:var(--sis-200);stroke-width:2;transform-origin:120px 150px}
+.bruno .o{opacity:0;transform:scale(.45);transform-box:fill-box;transform-origin:center;transition:opacity .16s linear,transform .5s var(--ease-back)}
+.bruno .o-print{font:700 15px var(--font-mono);fill:#1CC8B4}
+.bruno .o-badge-text{font:800 11px var(--font-display);fill:#0E2F35}
+.bruno[data-outfit="dev"] .o-dev,.bruno[data-outfit="it"] .o-it,.bruno[data-outfit="doctor"] .o-doctor{opacity:1;transform:none}
+
+/* blink and twitch */
+.bruno.is-blink .b-eye-open{transform:scaleY(.08)}
+.bruno.twitch-l .b-ear-l{animation:b-twitch-l .5s var(--ease-out)}
+.bruno.twitch-r .b-ear-r{animation:b-twitch-r .5s var(--ease-out)}
+.bruno.is-puff .fx-puff{opacity:1}
+.bruno.is-puff .fx-puff circle{animation:b-puff .55s var(--ease-out) both}
+
+/* happy / celebrate / proud */
+.bruno:is([data-mood="happy"],[data-mood="celebrate"],[data-mood="proud"]) .b-eye-open{opacity:0}
+.bruno:is([data-mood="happy"],[data-mood="celebrate"],[data-mood="proud"]) .b-eye-happy{opacity:1}
+.bruno:is([data-mood="happy"],[data-mood="celebrate"]) .m-smile{opacity:0}
+.bruno:is([data-mood="happy"],[data-mood="celebrate"]) .m-open{opacity:1}
+.bruno:is([data-mood="happy"],[data-mood="celebrate"]) .b-brow{transform:translateY(-3px)}
+.bruno:is([data-mood="happy"],[data-mood="celebrate"],[data-mood="surprised"]) .fx-spark{opacity:1}
+.bruno:is([data-mood="happy"],[data-mood="surprised"]) .fx-spark path{animation:b-spark .8s var(--ease-out) both}
+.bruno[data-mood="celebrate"] .fx-spark path{animation:b-spark .9s var(--ease-out) infinite}
+.bruno .fx-spark path:nth-child(2){animation-delay:.1s}
+.bruno .fx-spark path:nth-child(3){animation-delay:.2s}
+.bruno[data-mood="happy"] .b-fig{animation:b-hop .72s var(--ease-out) 1 both}
+.bruno[data-mood="happy"] .b-shadow{animation:b-shadow .72s var(--ease-out) 1 both}
+.bruno[data-mood="happy"] .b-arm-l{transform:rotate(58deg)}
+.bruno[data-mood="happy"] .b-arm-r{transform:rotate(-58deg)}
+.bruno[data-mood="celebrate"] .b-fig{animation:b-dance .9s var(--ease-io) infinite}
+.bruno[data-mood="celebrate"] .b-arm-l{animation:b-up-l .45s var(--ease-io) infinite alternate}
+.bruno[data-mood="celebrate"] .b-arm-r{animation:b-up-r .45s var(--ease-io) infinite alternate-reverse}
+.bruno[data-mood="proud"] .b-fig{animation:b-proud .6s var(--ease-back) 1 both}
+.bruno[data-mood="proud"] .b-head{transform:rotate(-4deg) translateY(-2px)}
+.bruno[data-mood="proud"] .b-arm-l{transform:rotate(22deg)}
+.bruno[data-mood="proud"] .b-arm-r{transform:rotate(-22deg)}
+
+/* wave */
+.bruno[data-mood="wave"] .b-arm-r{transform:rotate(-132deg);animation:b-wave .5s var(--ease-io) 3 .15s}
+.bruno[data-mood="wave"] .b-head{transform:rotate(-3deg)}
+
+/* talking */
+.bruno[data-mood="talking"] .m-smile{opacity:0}
+.bruno[data-mood="talking"] .m-open{opacity:1;animation:b-talk .26s var(--ease-io) infinite alternate}
+.bruno[data-mood="talking"] .b-fig{animation:b-breathe 1.4s var(--ease-io) infinite}
+
+/* thinking */
+.bruno[data-mood="thinking"] .m-smile{opacity:0}
+.bruno[data-mood="thinking"] .m-flat{opacity:1}
+.bruno[data-mood="thinking"] .fx-think{opacity:1}
+.bruno[data-mood="thinking"] .fx-think circle{animation:b-think 1.2s var(--ease-io) infinite}
+.bruno[data-mood="thinking"] .fx-think circle:nth-child(2){animation-delay:.2s}
+.bruno[data-mood="thinking"] .fx-think circle:nth-child(3){animation-delay:.4s}
+.bruno[data-mood="thinking"] .b-pupil{transform:translate(3px,-4.5px)}
+.bruno[data-mood="thinking"] .b-head{transform:rotate(-6deg)}
+.bruno[data-mood="thinking"] .b-brow-r{transform:translateY(-5px) rotate(-6deg)}
+.bruno[data-mood="thinking"] .b-arm-r{transform:rotate(124deg)}
+
+/* oops */
+.bruno[data-mood="oops"] .b-eye-open{opacity:0}
+.bruno[data-mood="oops"] .b-eye-squeeze{opacity:1}
+.bruno[data-mood="oops"] .m-smile{opacity:0}
+.bruno[data-mood="oops"] .m-wobble{opacity:1}
+.bruno[data-mood="oops"] .fx-sweat{opacity:1}
+.bruno[data-mood="oops"] .b-brow-l{transform:rotate(-14deg) translateY(-2px)}
+.bruno[data-mood="oops"] .b-brow-r{transform:rotate(14deg) translateY(-2px)}
+.bruno[data-mood="oops"] .b-ear-l{transform:rotate(-24deg)}
+.bruno[data-mood="oops"] .b-ear-r{transform:rotate(24deg)}
+.bruno[data-mood="oops"] .b-head{transform:translateY(3px)}
+.bruno[data-mood="oops"] .b-arm-l{transform:rotate(-12deg)}
+.bruno[data-mood="oops"] .b-arm-r{transform:rotate(12deg)}
+.bruno[data-mood="oops"] .b-fig{animation:b-shake .44s var(--ease-out) 1}
+
+/* surprised */
+.bruno[data-mood="surprised"] .b-eye-open{transform:scale(1.22)}
+.bruno[data-mood="surprised"] .m-smile{opacity:0}
+.bruno[data-mood="surprised"] .m-o{opacity:1}
+.bruno[data-mood="surprised"] .b-brow{transform:translateY(-7px)}
+.bruno[data-mood="surprised"] .b-ear-l{transform:translateY(-4px) rotate(-6deg)}
+.bruno[data-mood="surprised"] .b-ear-r{transform:translateY(-4px) rotate(6deg)}
+.bruno[data-mood="surprised"] .b-fig{animation:b-pophop .5s var(--ease-out) 1}
+
+/* sleepy */
+.bruno[data-mood="sleepy"] .b-eye-open{opacity:0}
+.bruno[data-mood="sleepy"] .b-eye-closed{opacity:1}
+.bruno[data-mood="sleepy"] .m-smile{opacity:0}
+.bruno[data-mood="sleepy"] .m-o{opacity:1;transform:scale(.55)}
+.bruno[data-mood="sleepy"] .fx-zzz{opacity:1}
+.bruno[data-mood="sleepy"] .fx-zzz text{animation:b-float 2.4s var(--ease-out) infinite}
+.bruno[data-mood="sleepy"] .fx-zzz text:nth-child(2){animation-delay:.8s}
+.bruno[data-mood="sleepy"] .fx-zzz text:nth-child(3){animation-delay:1.6s}
+.bruno[data-mood="sleepy"] .b-head{transform:rotate(8deg) translateY(3px)}
+.bruno[data-mood="sleepy"] .b-ear-l{transform:rotate(-10deg)}
+.bruno[data-mood="sleepy"] .b-fig{animation:b-breathe 5.2s var(--ease-io) infinite}
+
+/* listening */
+.bruno[data-mood="listening"] .b-head{transform:rotate(7deg)}
+.bruno[data-mood="listening"] .b-ear-r{transform:rotate(10deg) scale(1.12)}
+
+@keyframes b-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.02)}}
+@keyframes b-hop{0%{transform:none}14%{transform:scale(1.1,.86)}36%{transform:translateY(-34px) scale(.93,1.09)}56%{transform:translateY(0) scale(1.09,.9)}72%{transform:scale(.97,1.04)}86%{transform:scale(1.01,.99)}100%{transform:none}}
+@keyframes b-shadow{0%,100%{transform:none;opacity:.1}36%{transform:scale(.72);opacity:.05}56%{transform:scale(1.06);opacity:.12}}
+@keyframes b-dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-16px) rotate(-6deg)}50%{transform:translateY(0) scale(1.04,.96)}75%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes b-up-l{from{transform:rotate(126deg)}to{transform:rotate(154deg)}}
+@keyframes b-up-r{from{transform:rotate(-126deg)}to{transform:rotate(-154deg)}}
+@keyframes b-wave{0%,100%{transform:rotate(-132deg)}50%{transform:rotate(-160deg)}}
+@keyframes b-talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes b-think{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes b-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}36%{transform:translateX(6px)}54%{transform:translateX(-4px)}72%{transform:translateX(3px)}}
+@keyframes b-pophop{0%{transform:none}30%{transform:translateY(-14px) scale(.97,1.04)}60%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+@keyframes b-proud{0%{transform:none}45%{transform:scale(1.05,1.06) translateY(-3px)}100%{transform:scale(1.02,1.02)}}
+@keyframes b-float{0%{transform:translate(0,8px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-12px);opacity:0}}
+@keyframes b-spark{0%{transform:scale(0) rotate(0);opacity:0}40%{transform:scale(1.25) rotate(25deg);opacity:1}100%{transform:scale(.7) rotate(45deg);opacity:0}}
+@keyframes b-puff{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.32);opacity:0}}
+@keyframes b-twitch-l{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}}
+@keyframes b-twitch-r{0%,100%{transform:rotate(0)}30%{transform:rotate(14deg)}60%{transform:rotate(-6deg)}}
+
+/* ---------- Personality ---------- */
+.traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+@media (max-width:760px){.traits{grid-template-columns:1fr}}
+.trait{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-top:2px solid var(--sis-100)}
+.trait h3{font-size:21px;font-weight:700}
+.trait p{font-size:17px;color:var(--sis-700)}
+.trait q{display:block;margin-top:6px;color:var(--ink);font-weight:600;quotes:"“" "”"}
+
+/* ---------- Color ---------- */
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media (max-width:920px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw-chip{height:132px;border-radius:20px;background:var(--c);box-shadow:0 6px 0 var(--l);margin-bottom:20px}
+.sw-chip.white{border:2px solid var(--sis-200)}
+.sw h3{font-size:18px;font-weight:700}
+.sw .code{font-size:14px;color:var(--sis-500)}
+.sw .role-t{font-size:14px;color:var(--sis-700);margin-top:6px;line-height:1.4}
+.ramps{margin-top:36px;display:grid;gap:8px}
+.ramp{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));gap:6px;align-items:center}
+.ramp b{font:700 15px var(--font-display)}
+.ramp span{height:36px;border-radius:10px;background:var(--c)}
+@media (max-width:520px){.ramp{grid-template-columns:72px repeat(7,minmax(0,1fr))}.ramp span{height:28px}}
+.fur{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--sis-700)}
+.fur i{width:28px;height:28px;border-radius:50%;background:var(--c);display:inline-block;vertical-align:middle;margin-right:6px}
+
+/* ---------- Type ---------- */
+.type-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:26px 0;border-top:2px solid var(--sis-100)}
+@media (max-width:760px){.type-row{grid-template-columns:1fr;gap:10px}}
+.type-meta h3{font-size:18px;font-weight:700}
+.type-meta p{font-size:14px;color:var(--sis-700);margin-top:4px}
+.spec-display{font:800 64px/1 var(--font-display);letter-spacing:-.03em;max-width:15ch}
+@media (max-width:640px){.spec-display{font-size:40px}}
+.spec-learn{font:600 24px/1.35 var(--font-text)}
+.spec-tr{font-size:17px;color:var(--sis-700);margin-top:6px}
+.spec-code{font:400 15px/1.65 var(--font-mono);background:var(--sis-50);border:2px solid var(--sis-200);border-radius:14px;padding:14px 16px;white-space:pre-wrap}
+.spec-code b{color:var(--turkuaz-700)}
+.glyphs{font:600 26px/1.3 var(--font-text);letter-spacing:.03em;color:var(--sis-700);margin-top:12px}
+.scale{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px;margin-top:6px}
+.scale span{font-family:var(--font-display);font-weight:700;line-height:1}
+
+/* ---------- Components ---------- */
+.comp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:920px){.comp-grid{grid-template-columns:1fr}}
+.panel{border:2px solid var(--sis-200);border-radius:24px;padding:24px;background:#fff}
+.panel.flat{border-color:transparent;background:var(--sis-50)}
+.panel h3{font-size:18px;margin-bottom:16px;font-weight:700}
+.panel .note{font-size:14px;color:var(--sis-700);margin-top:16px}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+.btn{--face:var(--turkuaz-500);--lip:var(--turkuaz-600);--fg:var(--ink);font:700 17px/1 var(--font-display);letter-spacing:.005em;color:var(--fg);background:var(--face);border:0;border-radius:16px;padding:16px 24px 15px;min-height:52px;box-shadow:0 4px 0 var(--lip);cursor:pointer;transition:transform .22s var(--ease-back),box-shadow .22s var(--ease-back),filter .15s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{filter:brightness(1.04) saturate(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--lip);transition-duration:60ms;transition-timing-function:var(--ease-out)}
+.btn--reward{--face:var(--bal-500);--lip:var(--bal-600)}
+.btn--danger{--face:var(--mercan-600);--lip:var(--mercan-700);--fg:#fff}
+.btn--secondary{--face:#fff;--lip:var(--sis-200);border:2px solid var(--sis-200);padding:14px 22px 13px}
+.btn--ghost{background:transparent;box-shadow:none;color:var(--turkuaz-700);padding-inline:12px}
+.btn--ghost:active{transform:none}
+.btn--idle{--face:var(--sis-100);--lip:var(--sis-200);--fg:var(--sis-500)}
+.btn--sm{min-height:40px;font-size:15px;padding:11px 16px 10px;border-radius:12px}
+
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:600 17px/1.35 var(--font-text);color:var(--ink);background:#fff;border:2px solid var(--sis-200);border-radius:16px;box-shadow:0 2px 0 var(--sis-200);padding:13px 16px;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.choice .key{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--sis-200);font:700 14px/1 var(--font-display);color:var(--sis-500);display:grid;place-items:center;transition:inherit}
+.choice[aria-pressed="true"]{background:var(--turkuaz-50);border-color:var(--turkuaz-500);box-shadow:0 2px 0 var(--turkuaz-500)}
+.choice[aria-pressed="true"] .key{border-color:var(--turkuaz-500);color:var(--turkuaz-700)}
+.choice.pop{animation:pop .34s var(--ease-back)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.97)}100%{transform:scale(1)}}
+.q{font:700 17px/1.3 var(--font-display);margin-bottom:12px}
+
+.progress{position:relative;height:16px;border-radius:999px;background:var(--sis-100)}
+.progress>i{position:absolute;inset:0 auto 0 0;width:var(--p,30%);border-radius:inherit;background:var(--turkuaz-500);transition:width .6s var(--ease-back),background-color .3s;overflow:hidden}
+.progress>i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:999px;background:rgba(255,255,255,.38)}
+.progress>i::before{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:rgba(255,255,255,.6);transform:skewX(-20deg);opacity:0}
+.progress.shine>i::before{animation:shine .75s var(--ease-out)}
+.progress.combo>i{background:var(--bal-500)}
+@keyframes shine{0%{opacity:0;transform:skewX(-20deg) translateX(0)}20%{opacity:1}100%{opacity:0;transform:skewX(-20deg) translateX(620%)}}
+.prog-wrap{position:relative;padding-top:34px}
+.combo-label{position:absolute;right:0;top:0;font:800 15px/1 var(--font-display);color:var(--bal-700);background:var(--bal-50);border:2px solid var(--bal-100);border-radius:999px;padding:6px 10px;opacity:0;transform:translateY(6px) scale(.7);transition:opacity .2s,transform .45s var(--ease-back)}
+.combo-label.show{opacity:1;transform:none}
+.shake{animation:shake .32s var(--ease-out)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+.pills{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font:800 18px/1 var(--font-display);background:#fff;border:2px solid var(--sis-200);border-radius:14px;padding:8px 12px 8px 10px;box-shadow:0 2px 0 var(--sis-200);cursor:pointer;transition:transform .22s var(--ease-back),box-shadow .22s var(--ease-back)}
+.pill:active{transform:translateY(2px);box-shadow:0 0 0 var(--sis-200);transition-duration:60ms}
+.pill svg{width:28px;height:32px;flex:none;overflow:visible}
+.pill .lbl{font:600 14px/1.2 var(--font-text);color:var(--sis-700)}
+.pill--cold{cursor:default}
+.odo{display:inline-block;height:1em;overflow:hidden;position:relative;min-width:1.2ch}
+.odo span{display:block}
+.tea .steam path{fill:none;stroke:var(--sis-300);stroke-width:2;stroke-linecap:round;opacity:0}
+.pill.steaming .steam path{animation:steam 1.6s var(--ease-out) 2}
+.pill.steaming .steam path:nth-child(2){animation-delay:.25s}
+.pill.steaming .steam path:nth-child(3){animation-delay:.5s}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.heart-pop{animation:heart .5s var(--ease-out)}
+@keyframes heart{0%{transform:scale(1)}30%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1)}}
+
+/* path */
+.path{position:relative;height:500px;border-radius:20px;background:#fff;border:2px solid var(--sis-100);overflow:hidden}
+.unit{position:absolute;left:16px;right:16px;top:16px;background:var(--turkuaz-500);border-radius:18px;box-shadow:0 4px 0 var(--turkuaz-600);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.unit small{display:block;font:600 13px/1.2 var(--font-text);color:var(--turkuaz-900)}
+.unit b{display:block;font:800 20px/1.1 var(--font-display)}
+.unit span{font:700 14px/1 var(--font-display);background:rgba(255,255,255,.28);border-radius:10px;padding:8px 10px}
+.node{position:absolute;width:80px;height:100px}
+.node button{all:unset;cursor:pointer;display:block;border-radius:20px}
+.hex{width:80px;height:100px;display:block;overflow:visible}
+.hex .lip{fill:var(--lip);stroke:var(--lip);stroke-width:8;stroke-linejoin:round}
+.hex .face{fill:var(--face);stroke:var(--face);stroke-width:8;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+.hex .hex-in{transform-box:fill-box;transform-origin:center;transition:transform .2s var(--ease-back)}
+.node button:active .hex-in{transform:translateY(6px);transition-duration:60ms}
+.node[data-state="done"]{--face:var(--bal-500);--lip:var(--bal-600)}
+.node[data-state="current"]{--face:var(--turkuaz-500);--lip:var(--turkuaz-600)}
+.node[data-state="locked"]{--face:var(--sis-100);--lip:var(--sis-200)}
+.hex .ic{opacity:0;transition:opacity .2s}
+.node[data-state="done"] .i-check,.node[data-state="current"] .i-star,.node[data-state="locked"] .i-lock{opacity:1}
+.hex .ring{fill:none;stroke:var(--turkuaz-300);stroke-width:4;stroke-linejoin:round;opacity:0;transform-box:fill-box;transform-origin:center}
+.node[data-state="current"] .ring{animation:ring 2.2s var(--ease-out) infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.32)}}
+.hex .rise{transform:translateY(96px)}
+.node.is-filling .rise{animation:rise .95s var(--ease-io) forwards}
+.node.is-filling .wx{animation:wx .7s linear infinite}
+.hex .honey{fill:var(--bal-500)}
+@keyframes rise{from{transform:translateY(96px)}to{transform:translateY(-8px)}}
+@keyframes wx{from{transform:translateX(0)}to{transform:translateX(40px)}}
+.node.is-pop .hex-in{animation:hexpop .45s var(--ease-back)}
+@keyframes hexpop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.drop{position:absolute;width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--bal-500);pointer-events:none}
+.mini{position:absolute;width:76px;transition:left .6s var(--ease-back),top .6s var(--ease-back)}
+
+/* ---------- Lesson demo ---------- */
+.lesson-demo{display:grid;grid-template-columns:395px minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:920px){.lesson-demo{grid-template-columns:1fr;justify-items:center}}
+.phone{width:375px;max-width:100%;height:740px;border-radius:44px;border:10px solid var(--ink);background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ph-top{display:flex;align-items:center;gap:14px;padding:24px 18px 8px}
+.ph-x{width:36px;height:36px;border:0;background:transparent;cursor:pointer;color:var(--sis-300);display:grid;place-items:center;border-radius:10px}
+.ph-x svg{width:22px;height:22px}
+.ph-top .progress{flex:1}
+.hearts{display:flex;align-items:center;gap:6px;font:800 17px/1 var(--font-display);color:var(--mercan-500)}
+.hearts svg{width:24px;height:24px;transform-box:fill-box}
+.ph-body{flex:1;padding:14px 20px 0;display:flex;flex-direction:column}
+.ph-title{font:800 24px/1.15 var(--font-display)}
+.ph-prompt{display:flex;align-items:flex-end;gap:4px;margin-top:16px}
+.ph-prompt .host{width:108px;flex:none}
+.bubble--left{min-height:0;margin:0 0 34px;padding:12px 14px}
+.bubble--left::after{left:-10px;bottom:20px;transform:rotate(135deg)}
+.bubble--left p{font:600 19px/1.35 var(--font-text)}
+.answer-line{min-height:118px;margin-top:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:8px 0;border-top:2px solid var(--sis-100);border-bottom:2px solid var(--sis-100);background:linear-gradient(var(--sis-100),var(--sis-100)) 0 60px/100% 2px no-repeat}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.slot{border-radius:12px;background:var(--sis-100)}
+.chip{display:block;font:600 18px/1 var(--font-text);background:#fff;color:var(--ink);border:2px solid var(--sis-200);border-radius:12px;box-shadow:0 2px 0 var(--sis-200);padding:11px 14px 10px;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease-back),box-shadow .2s var(--ease-back);-webkit-tap-highlight-color:transparent}
+.chip:active{transform:translateY(2px);box-shadow:0 0 0 var(--sis-200);transition-duration:60ms}
+.ph-foot{padding:16px 20px 22px;border-top:2px solid var(--sis-100);display:flex;gap:12px;position:relative}
+.ph-foot .btn{flex:1}
+.ph-hint{position:absolute;right:20px;top:-34px;font:600 14px/1 var(--font-text);color:var(--sis-700);background:#fff;border:2px solid var(--sis-200);border-radius:10px;padding:7px 10px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .3s var(--ease-back);pointer-events:none}
+.ph-hint.show{opacity:1;transform:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:20px 20px 22px;border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .5s var(--ease-back)}
+.sheet.show{transform:translateY(0)}
+.sheet.ok{background:var(--turkuaz-50)}
+.sheet.bad{background:var(--mercan-50)}
+.sheet-head{display:flex;align-items:center;gap:12px}
+.sheet-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sheet.ok .sheet-ic{background:var(--turkuaz-500)}
+.sheet.bad .sheet-ic{background:var(--mercan-500)}
+.sheet-ic svg{width:22px;height:22px}
+.sheet h4{font:800 24px/1.1 var(--font-display)}
+.sheet.ok h4{color:var(--turkuaz-700)}
+.sheet.bad h4{color:var(--mercan-700)}
+.sheet p{margin-top:10px;font-size:16px;line-height:1.45}
+.sheet.ok p{color:var(--turkuaz-900)}
+.sheet.bad p{color:var(--mercan-700)}
+.sheet .en-line{font:600 18px/1.35 var(--font-text)}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1}
+.listen{flex:none !important;width:56px;padding:0 !important;display:grid;place-items:center}
+.listen svg{width:24px;height:24px}
+.demo-notes h3{font-size:24px;font-weight:700}
+.demo-notes ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.demo-notes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:17px;color:var(--sis-700)}
+.demo-notes li b{color:var(--ink);font-weight:700}
+.demo-notes .dot{width:12px;height:12px;border-radius:4px;background:var(--turkuaz-500);margin-top:7px;transform:rotate(45deg)}
+kbd{font:700 13px/1 var(--font-display);border:2px solid var(--sis-200);border-bottom-width:4px;border-radius:7px;padding:3px 6px;background:#fff;color:var(--ink)}
+
+footer{padding:72px 0 48px;color:var(--sis-500);font-size:14px}
+footer code{font-family:var(--font-mono);color:var(--sis-700)}
+
+@media (prefers-reduced-motion:reduce){
+  .bruno *, .progress *, .node *, .chip, .btn, .pill, .sheet{animation:none !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#B8743A"/><circle cx="36" cy="12" r="7.5" fill="#B8743A"/><circle cx="12" cy="12" r="3.8" fill="#E39A72"/><circle cx="36" cy="12" r="3.8" fill="#E39A72"/><ellipse cx="24" cy="26" rx="18.5" ry="16.5" fill="#B8743A"/><ellipse cx="24" cy="32.5" rx="9.5" ry="7" fill="#F3D5AC"/><ellipse cx="17" cy="23" rx="2.5" ry="3" fill="#2B1A12"/><ellipse cx="31" cy="23" rx="2.5" ry="3" fill="#2B1A12"/><ellipse cx="24" cy="29.3" rx="3.3" ry="2.4" fill="#2B1A12"/></svg>
+      bruno
+    </div>
+    <p class="top-meta">Tasarım panosu, taslak 1<br>26 Kasım 2026</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-labelledby="bruno-title" style="padding-top:40px">
+      <div class="stage-bruno">
+        <span class="role" id="role">Bruno</span>
+        <div class="bubble" id="bubble" aria-live="polite">
+          <p class="en" id="bubble-en" lang="en" hidden></p>
+          <p class="tr" id="bubble-tr">Selam, ben Bruno. Hangi işi yapıyorsun?</p>
+        </div>
+        <div class="host" id="stage-bruno"></div>
+      </div>
+
+      <div class="ctl">
+        <h2 id="bruno-title">Bruno</h2>
+        <p class="lede">40 farklı meslekte çalışmış bir boz ayı. Her işin İngilizcesini sahada, hata yaparak öğrendi. Seçtiğin mesleğin kıyafetini giyer, unvanını taşır ve yapay zekânın verdiği kararı yüzüyle gösterir.</p>
+
+        <div class="ctl-group">
+          <h3>Ruh hali</h3>
+          <div class="seg" id="moods">
+            <button type="button" data-mood="idle" aria-pressed="true">Boşta</button>
+            <button type="button" data-mood="wave" aria-pressed="false">El sallıyor</button>
+            <button type="button" data-mood="listening" aria-pressed="false">Dinliyor</button>
+            <button type="button" data-mood="thinking" aria-pressed="false">Düşünüyor</button>
+            <button type="button" data-mood="talking" aria-pressed="false">Konuşuyor</button>
+            <button type="button" data-mood="happy" aria-pressed="false">Doğru cevap</button>
+            <button type="button" data-mood="surprised" aria-pressed="false">Kombo</button>
+            <button type="button" data-mood="oops" aria-pressed="false">Yanlış cevap</button>
+            <button type="button" data-mood="celebrate" aria-pressed="false">Kutlama</button>
+            <button type="button" data-mood="proud" aria-pressed="false">Gurur</button>
+            <button type="button" data-mood="sleepy" aria-pressed="false">Kış uykusu</button>
+          </div>
+        </div>
+
+        <div class="ctl-group">
+          <h3>Meslek kıyafeti</h3>
+          <div class="seg" id="outfits">
+            <button type="button" data-outfit="none" aria-pressed="true">Kıyafetsiz</button>
+            <button type="button" data-outfit="dev" aria-pressed="false">Yazılımcı</button>
+            <button type="button" data-outfit="it" aria-pressed="false">Bilgisayarcı</button>
+            <button type="button" data-outfit="doctor" aria-pressed="false">Doktor</button>
+          </div>
+        </div>
+
+        <div class="ai-demo">
+          <h3>Yapay zekâ köprüsü</h3>
+          <p class="hint">Gemini'nin değerlendirmesi bir <code>mood</code> alanı döndürür; Bruno o duyguyla tepki verir.</p>
+          <div class="ai-row">
+            <button type="button" class="btn btn--sm" id="ai-good">Doğru cevapla dene</button>
+            <button type="button" class="btn btn--sm btn--secondary" id="ai-bad">Hatalı cevapla dene</button>
+          </div>
+          <p class="ai-user" id="ai-user" lang="en" hidden></p>
+          <pre class="ai-json" id="ai-json" aria-label="Yapay zekâ yanıtı">{ "mood": "idle" }</pre>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-kisilik">
+      <div class="sec-head">
+        <h2 id="t-kisilik">Kişilik ve ses</h2>
+        <p>Açıklamalar Türkçe, pratik İngilizce. Balon başına en fazla iki kısa cümle. Profesyonellere çocuk gibi davranmaz, suçluluk duygusuyla oynamaz.</p>
+      </div>
+      <div class="traits">
+        <div class="trait"><h3>Sıcak</h3><p>Hatada önce empati, sonra çözüm.<q>Olur böyle. Doğrusu: I agree with you.</q></p></div>
+        <div class="trait"><h3>Esprili</h3><p>Mesleğe özel, kuru iş yeri esprisi.<q>Bu cümle prod'a hazır.</q></p></div>
+        <div class="trait"><h3>Dürüst</h3><p>Sahte övgü yok; farkı gösterir.<q>Neredeyse. Information sayılamaz, sonuna s gelmez.</q></p></div>
+        <div class="trait"><h3>Deneyimli</h3><p>Türk öğrenenlerin hatalarını kendi geçmişinden anlatır.<q>İlk toplantımda ben de "I'm agree" demiştim.</q></p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-renk">
+      <div class="sec-head">
+        <h2 id="t-renk">Renk</h2>
+        <p>İznik çinilerinden turkuaz, mercan ve altın; Bruno'nun dünyasından bal. Turkuaz yapılacak işi, bal kazanılanı, mercan hatayı söyler.</p>
+      </div>
+      <div class="swatches">
+        <div class="sw"><div class="sw-chip" style="--c:#1CC8B4;--l:#12A897"></div><h3>Turkuaz</h3><p class="code">#1CC8B4</p><p class="role-t">Ana eylem, doğru cevap, ilerleme</p></div>
+        <div class="sw"><div class="sw-chip" style="--c:#FFB627;--l:#E89B0C"></div><h3>Bal</h3><p class="code">#FFB627</p><p class="role-t">XP, bal, tamamlanan ders, seri</p></div>
+        <div class="sw"><div class="sw-chip" style="--c:#FF5A4E;--l:#E23E33"></div><h3>Mercan</h3><p class="code">#FF5A4E</p><p class="role-t">Yanlış cevap, can, hata</p></div>
+        <div class="sw"><div class="sw-chip" style="--c:#0E2F35;--l:#06191C"></div><h3>Mürekkep</h3><p class="code">#0E2F35</p><p class="role-t">Metin, yapay zekâ rol ekranı</p></div>
+        <div class="sw"><div class="sw-chip" style="--c:#F2F7F6;--l:#D1E0DD"></div><h3>Sis</h3><p class="code">#F2F7F6</p><p class="role-t">Bölge zemini, pasif dolgu</p></div>
+        <div class="sw"><div class="sw-chip white" style="--c:#FFFFFF;--l:#D1E0DD"></div><h3>Beyaz</h3><p class="code">#FFFFFF</p><p class="role-t">Ana yüzey</p></div>
+      </div>
+      <div class="ramps" aria-label="Ton skalaları">
+        <div class="ramp"><b>Turkuaz</b><span style="--c:#E7FAF7"></span><span style="--c:#C6F1EA"></span><span style="--c:#72DFCF"></span><span style="--c:#1CC8B4"></span><span style="--c:#12A897"></span><span style="--c:#0B8478"></span><span style="--c:#064A44"></span></div>
+        <div class="ramp"><b>Bal</b><span style="--c:#FFF7E1"></span><span style="--c:#FFE8AE"></span><span style="--c:#FFCF5C"></span><span style="--c:#FFB627"></span><span style="--c:#E89B0C"></span><span style="--c:#A86F00"></span><span style="--c:#5A3B00"></span></div>
+        <div class="ramp"><b>Mercan</b><span style="--c:#FFEEEC"></span><span style="--c:#FFD4CF"></span><span style="--c:#FF978E"></span><span style="--c:#FF5A4E"></span><span style="--c:#E23E33"></span><span style="--c:#B3261C"></span><span style="--c:#5E1009"></span></div>
+        <div class="ramp"><b>Sis</b><span style="--c:#F2F7F6"></span><span style="--c:#E4EEEC"></span><span style="--c:#D1E0DD"></span><span style="--c:#B3C8C4"></span><span style="--c:#5A7471"></span><span style="--c:#35514F"></span><span style="--c:#0E2F35"></span></div>
+      </div>
+      <p class="fur">Yalnızca Bruno:
+        <span><i style="--c:#B8743A"></i>Kürk</span>
+        <span><i style="--c:#96592A"></i>Koyu kürk</span>
+        <span><i style="--c:#F3D5AC"></i>Burun ve göbek</span>
+        <span><i style="--c:#E39A72"></i>İç kulak</span>
+        <span><i style="--c:#FF8F7A"></i>Yanak</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="t-tip">
+      <div class="sec-head">
+        <h2 id="t-tip">Tipografi</h2>
+        <p>Marka sesi Bricolage Grotesque. Öğrenilen her cümle Atkinson Hyperlegible Next ile yazılır: okunurluk için tasarlandı, I, l ve 1 karışmaz.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><h3>Bricolage Grotesque</h3><p>Başlık, buton, arayüz. 700 ve 800.</p></div>
+        <div>
+          <p class="spec-display">Genel İngilizce değil, işinin İngilizcesi.</p>
+          <div class="scale" aria-label="Tip ölçeği">
+            <span style="font-size:72px">72</span><span style="font-size:60px">60</span><span style="font-size:48px">48</span><span style="font-size:36px">36</span><span style="font-size:24px">24</span><span style="font-size:21px">21</span><span style="font-size:18px">18</span><span style="font-size:16px">16</span><span style="font-size:14px">14</span><span style="font-size:12px">12</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><h3>Atkinson Hyperlegible Next</h3><p>Öğrenme içeriği ve gövde. 400 ile 700.</p></div>
+        <div>
+          <p class="spec-learn" lang="en">Could you walk me through your symptoms?</p>
+          <p class="spec-tr">Belirtilerinizi adım adım anlatabilir misiniz?</p>
+          <p class="glyphs">ğ ü ş ı ö ç İ Ğ Ü Ş Ö Ç &nbsp; I l 1 &nbsp; O 0</p>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><h3>Atkinson Hyperlegible Mono</h3><p>Yalnızca gerçek kod ve terminal içeriği.</p></div>
+        <div>
+          <p class="spec-code" lang="en"><b>src/auth/login.ts:42</b>
+nit: Could we extract this into a helper? It would make the redirect logic easier to test.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-bilesen">
+      <div class="sec-head">
+        <h2 id="t-bilesen">Bileşenler</h2>
+        <p>Derinlik gölgeyle değil, düz bir "dudak"la verilir. Basınca eleman dudak kadar iner, bırakınca yaylı döner. Hepsine dokun.</p>
+      </div>
+      <div class="comp-grid">
+        <div class="panel">
+          <h3>Butonlar</h3>
+          <div class="btn-row">
+            <button type="button" class="btn">Kontrol et</button>
+            <button type="button" class="btn btn--reward">Ödülü al</button>
+            <button type="button" class="btn btn--danger">Anladım</button>
+            <button type="button" class="btn btn--secondary">Atla</button>
+            <button type="button" class="btn btn--ghost">Hesabım var</button>
+            <button type="button" class="btn btn--idle">Kontrol et</button>
+          </div>
+          <p class="note">Gri olan "hazır değil" görünümüdür; gerçek disabled kullanılmaz, basınca nedenini söyler. Odak halkası klavyeyle gezinince görünür.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Durum seçimi</h3>
+          <p class="q">Standup'ta engelin olduğunu nasıl söylersin?</p>
+          <div class="choices" role="group" aria-label="Seçenekler">
+            <button type="button" class="choice" aria-pressed="false"><span class="key">1</span><span lang="en">I'm blocked by the API review.</span></button>
+            <button type="button" class="choice" aria-pressed="false"><span class="key">2</span><span lang="en">I am blockage from the API.</span></button>
+            <button type="button" class="choice" aria-pressed="false"><span class="key">3</span><span lang="en">The API is blocking to me.</span></button>
+          </div>
+          <p class="note">Klavyede 1, 2, 3 ile seçilir.</p>
+        </div>
+
+        <div class="panel">
+          <h3>İlerleme ve kombo</h3>
+          <div class="prog-wrap">
+            <span class="combo-label" id="combo-label">3 doğru üst üste</span>
+            <div class="progress" id="demo-progress" style="--p:25%"><i></i></div>
+          </div>
+          <div class="btn-row" style="margin-top:18px">
+            <button type="button" class="btn btn--sm" id="p-ok">Doğru cevap ver</button>
+            <button type="button" class="btn btn--sm btn--secondary" id="p-bad">Yanlış cevap ver</button>
+          </div>
+          <p class="note">Üç doğru üst üste gelince çubuk bala döner.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Seri, bal, can</h3>
+          <div class="pills">
+            <button type="button" class="pill" id="tea" aria-label="Seri: 12 gün. Artırmak için dokun">
+              <svg class="tea" viewBox="0 0 32 40" aria-hidden="true">
+                <g class="steam"><path d="M12 7 q-2 -3 0 -6"/><path d="M16 7 q2 -3 0 -6"/><path d="M20 7 q-2 -3 0 -6"/></g>
+                <path d="M8 9 C8 15 12 18 12 22 C12 26 9 28.5 9 32 Q9 35 12 35 L20 35 Q23 35 23 32 C23 28.5 20 26 20 22 C20 18 24 15 24 9 Z" fill="#fff" stroke="#0E2F35" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M10.2 13 C11 16 13.4 18.6 13.4 22 C13.4 26 10.6 28.4 10.6 31.6 Q10.6 33.4 12.6 33.4 L19.4 33.4 Q21.4 33.4 21.4 31.6 C21.4 28.4 18.6 26 18.6 22 C18.6 18.6 21 16 21.8 13 Z" fill="#C2410C"/>
+                <ellipse cx="16" cy="37" rx="12.5" ry="2.8" fill="#1CC8B4"/>
+              </svg>
+              <span class="odo" id="tea-n"><span>12</span></span>
+            </button>
+            <span class="pill pill--cold" aria-label="Çayın soğuyor">
+              <svg viewBox="0 0 32 40" aria-hidden="true">
+                <path d="M8 9 C8 15 12 18 12 22 C12 26 9 28.5 9 32 Q9 35 12 35 L20 35 Q23 35 23 32 C23 28.5 20 26 20 22 C20 18 24 15 24 9 Z" fill="#fff" stroke="#B3C8C4" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M10.2 13 C11 16 13.4 18.6 13.4 22 C13.4 26 10.6 28.4 10.6 31.6 Q10.6 33.4 12.6 33.4 L19.4 33.4 Q21.4 33.4 21.4 31.6 C21.4 28.4 18.6 26 18.6 22 C18.6 18.6 21 16 21.8 13 Z" fill="#9DB5C4"/>
+                <ellipse cx="16" cy="37" rx="12.5" ry="2.8" fill="#D1E0DD"/>
+              </svg>
+              <span class="lbl">Çayın soğuyor</span>
+            </span>
+            <span class="pill" style="cursor:default" aria-label="Bal: 240">
+              <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 5 C16 5 6 17 6 24 a10 10 0 0 0 20 0 C26 17 16 5 16 5 Z" fill="#FFB627" stroke="#E89B0C" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 24 a5 5 0 0 0 3 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>
+              240
+            </span>
+            <span class="pill" style="cursor:default" aria-label="Can: 5">
+              <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 33 C6 26 3 20.5 3 15.5 C3 11 6.5 8 10.5 8 C13 8 15 9.5 16 11.5 C17 9.5 19 8 21.5 8 C25.5 8 29 11 29 15.5 C29 20.5 26 26 16 33 Z" fill="#FF5A4E" stroke="#E23E33" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 14 q1 -3 4 -3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg>
+              5
+            </span>
+          </div>
+          <p class="note">Seri bir Türk çay bardağıdır. O gün ders yapılmadıysa çay soğur. Bardağa dokununca seri artar.</p>
+        </div>
+
+        <div class="panel flat" style="grid-column:1/-1">
+          <h3>Öğrenme yolu</h3>
+          <div style="display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:center" class="path-grid">
+            <div class="path" id="path">
+              <div class="unit"><div><small>Ünite 1</small><b>Daily standup</b></div><span>Rehber</span></div>
+            </div>
+            <div>
+              <p style="font-size:18px;color:var(--sis-700);max-width:46ch">Dersler petek gözleridir. Turkuaz göz sıradaki dersi, bal dolu göz biten dersi gösterir. Ders bitince göz bal ile dolar ve Bruno bir sonraki göze geçer.</p>
+              <div class="btn-row" style="margin-top:20px">
+                <button type="button" class="btn btn--reward" id="finish">Dersi bitir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-ders">
+      <div class="sec-head">
+        <h2 id="t-ders">Ders ekranı</h2>
+        <p>Temel döngü: cevabı kur, kontrol et, geri bildirimi gör. Kelimeleri sırayla seç ve kontrol et; yanlış dizilim de dene.</p>
+      </div>
+      <div class="lesson-demo">
+        <div class="phone" id="phone">
+          <div class="ph-top">
+            <button type="button" class="ph-x" aria-label="Dersten çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+            <div class="progress" id="ph-progress" style="--p:40%"><i></i></div>
+            <span class="hearts"><svg viewBox="0 0 32 32" id="ph-heart" aria-hidden="true"><path d="M16 29 C6 22 3 16.5 3 11.5 C3 7 6.5 4 10.5 4 C13 4 15 5.5 16 7.5 C17 5.5 19 4 21.5 4 C25.5 4 29 7 29 11.5 C29 16.5 26 22 16 29 Z" fill="#FF5A4E"/></svg><span id="ph-hearts">5</span><span class="sr-only">can</span></span>
+          </div>
+          <div class="ph-body">
+            <h3 class="ph-title">Bu cümleyi İngilizce kur</h3>
+            <div class="ph-prompt">
+              <div class="host" id="phone-bruno"></div>
+              <div class="bubble bubble--left"><p>Bugün bir engelim var.</p></div>
+            </div>
+            <div class="answer-line" id="answer" aria-label="Cevabın" lang="en"></div>
+            <div class="bank" id="bank" aria-label="Kelimeler" lang="en"></div>
+          </div>
+          <div class="ph-foot">
+            <span class="ph-hint" id="ph-hint">Önce kelimeleri seç</span>
+            <button type="button" class="btn btn--secondary" id="ph-skip">Atla</button>
+            <button type="button" class="btn btn--idle" id="ph-check">Kontrol et</button>
+          </div>
+          <div class="sheet" id="sheet" role="status" aria-live="polite">
+            <div class="sheet-head">
+              <span class="sheet-ic" id="sheet-ic"></span>
+              <h4 id="sheet-title"></h4>
+            </div>
+            <p id="sheet-text"></p>
+            <div class="row">
+              <button type="button" class="btn btn--secondary listen" id="sheet-listen" aria-label="Doğru cümleyi dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor"/><path d="M16 9 q2 3 0 6 M18.5 6.5 q4.5 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+              <button type="button" class="btn" id="sheet-next">Devam et</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-notes">
+          <h3>Bu ekranda olanlar</h3>
+          <ul>
+            <li><span class="dot"></span><span><b>Kelimeler uçar.</b> Bankadan cevap satırına yaylı geçer; bankada yeri gri bir boşluk olarak kalır, diğer kelimeler kaymaz.</span></li>
+            <li><span class="dot"></span><span><b>Doğru cevapta</b> alt sayfa turkuaz yükselir, Bruno zıplar, çubuk parlar ve iki notalı çan çalar.</span></li>
+            <li><span class="dot"></span><span><b>Yanlış cevapta</b> cevap satırı sarsılır, bir can gider, Bruno önce yüzünü buruşturur sonra toparlanır; doğru cümle ve kısa Türkçe nedeni gösterilir.</span></li>
+            <li><span class="dot"></span><span><b>Dinle</b> doğru cümleyi tarayıcının İngilizce sesiyle okur.</span></li>
+            <li><span class="dot"></span><span><b>Klavye:</b> <kbd>Enter</kbd> kontrol eder ve devam ettirir, <kbd>Backspace</kbd> son kelimeyi geri alır.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Bruno, Faz 1 tasarım panosu. Ayrıntılar: <code>docs/superpowers/specs/2026-11-26-bruno-frontend-design.md</code>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Bruno ---------- */
+  const sleeve = (x) => `
+      <g class="o o-dev"><rect x="${x - 14.5}" y="163.5" width="29" height="44" rx="14.5" fill="#22444E"/><rect x="${x - 14}" y="201" width="28" height="8" rx="4" fill="#1A3A43"/></g>
+      <g class="o o-doctor"><rect x="${x - 15}" y="163" width="30" height="45" rx="15" fill="#FBFDFD" stroke="#D1E0DD" stroke-width="2"/></g>`;
+
+  const brunoSVG = (outfit = 'none') => `
+<svg class="bruno" viewBox="0 0 240 260" data-mood="idle" data-outfit="${outfit}" aria-hidden="true" focusable="false">
+  <ellipse class="b-shadow" cx="120" cy="251" rx="60" ry="7"/>
+  <g class="b-fig">
+    <ellipse cx="93" cy="239" rx="22" ry="11.5" fill="#96592A"/>
+    <ellipse cx="147" cy="239" rx="22" ry="11.5" fill="#96592A"/>
+    <ellipse cx="120" cy="196" rx="58" ry="48" fill="#B8743A"/>
+    <ellipse cx="120" cy="206" rx="35" ry="29" fill="#F3D5AC"/>
+    <g class="o o-dev">
+      <ellipse cx="120" cy="196" rx="58.5" ry="48.5" fill="#22444E"/>
+      <path d="M78 160 Q120 190 162 160 Q168 174 156 182 Q120 198 84 182 Q72 174 78 160 Z" fill="#1A3A43"/>
+      <path d="M110 176 L108 200 M130 176 L132 200" stroke="#E7F1EF" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="108" cy="202" r="2.6" fill="#E7F1EF"/><circle cx="132" cy="202" r="2.6" fill="#E7F1EF"/>
+      <path d="M90 214 Q120 206 150 214 L154 234 Q120 243 86 234 Z" fill="#1A3A43"/>
+      <text x="120" y="231" text-anchor="middle" class="o-print">&lt;/&gt;</text>
+    </g>
+    <g class="o o-it">
+      <path d="M100 158 L115 196 M140 158 L125 196" stroke="#1CC8B4" stroke-width="4" stroke-linecap="round"/>
+      <rect x="116" y="189" width="8" height="7" rx="2" fill="#B3C8C4"/>
+      <rect x="103" y="194" width="34" height="42" rx="6" fill="#fff" stroke="#D1E0DD" stroke-width="2"/>
+      <rect x="109" y="200" width="22" height="14" rx="3" fill="#E4EEEC"/>
+      <circle cx="120" cy="206" r="4" fill="#B8743A"/>
+      <text x="120" y="229" text-anchor="middle" class="o-badge-text">IT</text>
+    </g>
+    <g class="o o-doctor">
+      <ellipse cx="120" cy="196" rx="58.5" ry="48.5" fill="#FBFDFD" stroke="#D1E0DD" stroke-width="2"/>
+      <path d="M99 152 L120 202 L141 152 Z" fill="#BFE6F0"/>
+      <path d="M99 152 L120 202 L109 207 L91 162 Z" fill="#EAF1F1"/>
+      <path d="M141 152 L120 202 L131 207 L149 162 Z" fill="#EAF1F1"/>
+      <rect x="137" y="208" width="22" height="18" rx="3" fill="none" stroke="#D1E0DD" stroke-width="2"/>
+      <path d="M144 200 V213" stroke="#1CC8B4" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M101 158 C87 182 93 202 108 211" fill="none" stroke="#24363D" stroke-width="4" stroke-linecap="round"/>
+      <path d="M139 158 C153 180 149 196 136 204" fill="none" stroke="#24363D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="136" cy="205" r="3" fill="#24363D"/>
+      <circle cx="110" cy="215" r="7.5" fill="#C9D6D8" stroke="#24363D" stroke-width="3"/>
+    </g>
+    <g class="b-head">
+      <g class="b-ear b-ear-l"><circle cx="64" cy="54" r="24" fill="#B8743A"/><circle cx="64" cy="54" r="13" fill="#E39A72"/></g>
+      <g class="b-ear b-ear-r"><circle cx="176" cy="54" r="24" fill="#B8743A"/><circle cx="176" cy="54" r="13" fill="#E39A72"/></g>
+      <ellipse cx="120" cy="104" rx="74" ry="64" fill="#B8743A"/>
+      <ellipse cx="120" cy="131" rx="38" ry="28" fill="#F3D5AC"/>
+      <ellipse class="b-cheek" cx="74" cy="125" rx="11" ry="7"/>
+      <ellipse class="b-cheek" cx="166" cy="125" rx="11" ry="7"/>
+      <g class="b-eye b-eye-l">
+        <g class="b-eye-open"><g class="b-pupil"><ellipse cx="92" cy="96" rx="9.5" ry="11.5" fill="#2B1A12"/><circle cx="95.5" cy="91.5" r="3.4" fill="#fff"/></g></g>
+        <path class="b-eye-alt b-eye-happy" d="M82 100 Q92 86 102 100"/>
+        <path class="b-eye-alt b-eye-closed" d="M82 96 Q92 104 102 96"/>
+        <path class="b-eye-alt b-eye-squeeze" d="M84 90 L100 97 L84 104"/>
+      </g>
+      <g class="b-eye b-eye-r">
+        <g class="b-eye-open"><g class="b-pupil"><ellipse cx="148" cy="96" rx="9.5" ry="11.5" fill="#2B1A12"/><circle cx="151.5" cy="91.5" r="3.4" fill="#fff"/></g></g>
+        <path class="b-eye-alt b-eye-happy" d="M138 100 Q148 86 158 100"/>
+        <path class="b-eye-alt b-eye-closed" d="M138 96 Q148 104 158 96"/>
+        <path class="b-eye-alt b-eye-squeeze" d="M156 90 L140 97 L156 104"/>
+      </g>
+      <path class="b-brow b-brow-l" d="M80 76 Q91 69 103 74"/>
+      <path class="b-brow b-brow-r" d="M137 74 Q149 69 160 76"/>
+      <ellipse cx="120" cy="117" rx="12.5" ry="9" fill="#2B1A12"/>
+      <ellipse cx="115.5" cy="113.5" rx="4" ry="2.3" fill="#fff" opacity=".35"/>
+      <path class="b-mline" d="M120 125 V130"/>
+      <g class="b-mouth">
+        <path class="m m-smile" d="M106 129 Q113 139 120 130 Q127 139 134 129"/>
+        <g class="m m-open"><path d="M104 130 Q120 133 136 130 Q134 152 120 153 Q106 152 104 130 Z" fill="#2B1A12"/><path d="M110 144 Q120 138 130 144 Q127 152 120 152 Q113 152 110 144 Z" fill="#FF7E6B"/></g>
+        <ellipse class="m m-o" cx="120" cy="138" rx="6.5" ry="8" fill="#2B1A12"/>
+        <path class="m m-wobble" d="M105 138 Q112.5 132 120 138 Q127.5 144 135 138"/>
+        <path class="m m-flat" d="M110 137 Q121 134 131 138"/>
+      </g>
+      <g class="o o-dev">
+        <circle cx="92" cy="96" r="17" fill="#fff" fill-opacity=".16" stroke="#16323A" stroke-width="4"/>
+        <circle cx="148" cy="96" r="17" fill="#fff" fill-opacity=".16" stroke="#16323A" stroke-width="4"/>
+        <path d="M109 93 Q120 87 131 93" fill="none" stroke="#16323A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M75 91 L52 86 M165 91 L188 86" fill="none" stroke="#16323A" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="o o-it">
+        <path d="M50 102 C46 22 194 22 190 102" fill="none" stroke="#24363D" stroke-width="7" stroke-linecap="round"/>
+        <rect x="36" y="86" width="22" height="36" rx="10" fill="#24363D"/>
+        <rect x="182" y="86" width="22" height="36" rx="10" fill="#24363D"/>
+        <rect x="41" y="93" width="12" height="22" rx="6" fill="#1CC8B4"/>
+        <rect x="187" y="93" width="12" height="22" rx="6" fill="#1CC8B4"/>
+        <path d="M48 120 Q54 150 94 148" fill="none" stroke="#24363D" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="98" cy="148" rx="7" ry="5.5" fill="#24363D"/>
+      </g>
+      <g class="o o-doctor">
+        <path d="M50 74 Q120 26 190 74" fill="none" stroke="#24363D" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="120" cy="50" r="15" fill="#E9F6F8" stroke="#A9BDC2" stroke-width="3"/>
+        <circle cx="120" cy="50" r="4.5" fill="#24363D"/>
+        <path d="M111 45 Q113.5 40.5 118 39.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g class="b-arm b-arm-l"><g transform="rotate(14 76 170)">
+      <rect x="62" y="164" width="28" height="58" rx="14" fill="#A9682F"/>${sleeve(76)}
+    </g></g>
+    <g class="b-arm b-arm-r"><g transform="rotate(-14 164 170)">
+      <rect x="150" y="164" width="28" height="58" rx="14" fill="#A9682F"/>${sleeve(164)}
+    </g></g>
+    <g class="fx fx-think"><circle cx="186" cy="56" r="4.5"/><circle cx="199" cy="40" r="6.5"/><circle cx="216" cy="22" r="9"/></g>
+    <g class="fx fx-zzz"><text x="182" y="50">z</text><text x="197" y="34">z</text><text x="213" y="18">Z</text></g>
+    <path class="fx fx-sweat" d="M186 62 Q193 74 186 80 Q179 74 186 62 Z"/>
+    <g class="fx fx-spark"><path d="M30 64 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 Z"/><path d="M206 98 l2.2 -6.5 l2.2 6.5 l6.5 2.2 l-6.5 2.2 l-2.2 6.5 l-2.2 -6.5 l-6.5 -2.2 Z"/><path d="M198 30 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 Z"/></g>
+    <g class="fx fx-puff"><circle cx="120" cy="40" r="9"/><circle cx="190" cy="80" r="8"/><circle cx="206" cy="160" r="9"/><circle cx="172" cy="236" r="8"/><circle cx="68" cy="236" r="8"/><circle cx="34" cy="160" r="9"/><circle cx="50" cy="80" r="8"/></g>
+  </g>
+</svg>`;
+
+  const ONE_SHOT = { happy: 950, surprised: 850, oops: 1350, wave: 1900, proud: 1800 };
+  const OPEN_EYES = new Set(['idle', 'wave', 'listening', 'talking', 'thinking', 'surprised']);
+  const all = [];
+
+  class Bruno {
+    constructor(host, { outfit = 'none', track = false } = {}) {
+      host.innerHTML = brunoSVG(outfit);
+      this.svg = host.firstElementChild;
+      this.mood = 'idle';
+      this.track = track;
+      this.timer = 0;
+      this.onIdle = null;
+      all.push(this);
+      this.blink();
+      this.twitch();
+    }
+    set(mood, { hold = false } = {}) {
+      clearTimeout(this.timer);
+      if (this.svg.dataset.mood === mood) {
+        this.svg.dataset.mood = 'reset';
+        this.svg.getBoundingClientRect();
+      }
+      this.svg.dataset.mood = mood;
+      this.mood = mood;
+      if (ONE_SHOT[mood] && !hold) {
+        this.timer = setTimeout(() => { this.set('idle'); this.onIdle && this.onIdle(); }, ONE_SHOT[mood]);
+      }
+    }
+    outfit(o) {
+      if (this.svg.dataset.outfit === o) return;
+      this.svg.classList.remove('is-puff');
+      this.svg.getBoundingClientRect();
+      this.svg.classList.add('is-puff');
+      this.svg.dataset.outfit = o;
+      setTimeout(() => this.svg.classList.remove('is-puff'), 650);
+    }
+    blink() {
+      setTimeout(() => {
+        if (!document.hidden && OPEN_EYES.has(this.mood)) {
+          this.svg.classList.add('is-blink');
+          setTimeout(() => this.svg.classList.remove('is-blink'), 140);
+        }
+        this.blink();
+      }, 1800 + Math.random() * 4200);
+    }
+    twitch() {
+      setTimeout(() => {
+        if (!document.hidden && this.mood === 'idle' && !reduce.matches) {
+          const c = Math.random() < 0.5 ? 'twitch-l' : 'twitch-r';
+          this.svg.classList.add(c);
+          setTimeout(() => this.svg.classList.remove(c), 520);
+        }
+        this.twitch();
+      }, 5000 + Math.random() * 7000);
+    }
+  }
+
+  addEventListener('pointermove', (e) => {
+    for (const b of all) {
+      if (!b.track) continue;
+      const r = b.svg.getBoundingClientRect();
+      const s = r.width / 240;
+      const dx = e.clientX - (r.left + 120 * s);
+      const dy = e.clientY - (r.top + 96 * s);
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, d / 260);
+      b.svg.style.setProperty('--px', (dx / d * 3.6 * k).toFixed(2) + 'px');
+      b.svg.style.setProperty('--py', (dy / d * 3.4 * k).toFixed(2) + 'px');
+    }
+  }, { passive: true });
+
+  /* ---------- Sound ---------- */
+  let ac;
+  function tone(f, t, d, type = 'triangle', g = 0.16) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), v = ac.createGain(), now = ac.currentTime + t;
+      o.type = type;
+      o.frequency.setValueAtTime(f, now);
+      v.gain.setValueAtTime(0.0001, now);
+      v.gain.exponentialRampToValueAtTime(g, now + 0.012);
+      v.gain.exponentialRampToValueAtTime(0.0001, now + d);
+      o.connect(v).connect(ac.destination);
+      o.start(now);
+      o.stop(now + d + 0.05);
+    } catch (_) {}
+  }
+  const sfx = {
+    ok() { tone(784, 0, 0.18); tone(1175, 0.09, 0.34); },
+    bad() { tone(233, 0, 0.2, 'square', 0.05); tone(196, 0.1, 0.3, 'square', 0.045); },
+    pop() { tone(880, 0, 0.07, 'sine', 0.1); },
+    win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.28, 'triangle', 0.14)); },
+  };
+
+  function confettiFrom(el) {
+    if (reduce.matches || !window.confetti) return;
+    const r = el.getBoundingClientRect();
+    window.confetti({
+      particleCount: 90, spread: 78, startVelocity: 38, ticks: 170, scalar: 0.9,
+      origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height * 0.35) / innerHeight },
+      colors: ['#1CC8B4', '#FFB627', '#FF5A4E', '#72DFCF', '#FFCF5C'],
+    });
+  }
+
+  function speak(text) {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      const v = speechSynthesis.getVoices().find(x => /^en[-_](US|GB)/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  const press = (group, btn) => $$('button', group).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const popIn = (el) => !reduce.matches && el.animate(
+    [{ transform: 'scale(.94)' }, { transform: 'scale(1)' }],
+    { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' }
+  );
+
+  /* ---------- Stage ---------- */
+  const stage = new Bruno($('#stage-bruno'), { track: true });
+  const bubble = $('#bubble'), bEn = $('#bubble-en'), bTr = $('#bubble-tr'), role = $('#role');
+  const moods = $('#moods'), outfits = $('#outfits');
+
+  const PROF = {
+    none: { title: 'Bruno', en: '', tr: 'Selam, ben Bruno. Hangi işi yapıyorsun?' },
+    dev: { title: 'Bruno, Senior Dev', en: "Yesterday I fixed the login bug. Today I'm writing tests.", tr: 'Dün giriş hatasını düzelttim. Bugün test yazıyorum.' },
+    it: { title: 'Bruno, IT Destek', en: 'Could you walk me through what happened?', tr: 'Neler olduğunu adım adım anlatabilir misiniz?' },
+    doctor: { title: 'Dr. Bruno', en: 'What brings you in today?', tr: 'Sizi buraya ne getirdi?' },
+  };
+  const LINE = {
+    idle: 'Hazırım. Bir meslek seç, kıyafetimi değiştireyim.',
+    wave: 'Selam, ben Bruno.',
+    listening: 'Dinliyorum…',
+    thinking: 'Bir saniye, düşünüyorum…',
+    talking: 'Toplantıda "Could you elaborate?" demek seni kurtarır.',
+    happy: 'Harika, tam isabet.',
+    surprised: '3 doğru üst üste!',
+    oops: "Olur böyle. Ben de eskiden \"I'm agree\" derdim.",
+    celebrate: 'Ders tamam. Seri 13 gün oldu.',
+    proud: 'Yeni rozet: İlk standup.',
+    sleepy: 'Kış uykusundayım; serin bozulmadı.',
+  };
+
+  function say(en, tr) {
+    bEn.textContent = en || '';
+    bEn.hidden = !en;
+    bTr.textContent = tr || '';
+    popIn(bubble);
+  }
+
+  stage.onIdle = () => press(moods, $('[data-mood="idle"]', moods));
+
+  $$('button', moods).forEach(btn => btn.addEventListener('click', () => {
+    const m = btn.dataset.mood;
+    press(moods, btn);
+    stage.set(m, { hold: !ONE_SHOT[m] });
+    say('', LINE[m]);
+    if (m === 'happy' || m === 'surprised') sfx.ok();
+    if (m === 'oops') sfx.bad();
+    if (m === 'celebrate') { sfx.win(); confettiFrom(stage.svg); }
+  }));
+
+  $$('button', outfits).forEach(btn => btn.addEventListener('click', () => {
+    const o = btn.dataset.outfit;
+    press(outfits, btn);
+    stage.outfit(o);
+    role.textContent = PROF[o].title;
+    popIn(role);
+    say(PROF[o].en, PROF[o].tr);
+    setTimeout(() => { stage.set('proud'); press(moods, $('[data-mood="proud"]', moods)); }, 180);
+  }));
+
+  /* AI bridge demo */
+  const AI = {
+    good: {
+      user: 'Could you walk me through what happened?',
+      reply: "Çok doğal. \"Walk me through\" adım adım anlatmasını ister; help desk'te altın değerinde.",
+      json: { verdict: 'correct', score: 96, feedbackTr: 'Doğal ve kibar.', mood: 'happy' },
+    },
+    bad: {
+      user: "I'm agree with you.",
+      reply: "Olur böyle, ben de eskiden böyle derdim. \"Agree\" zaten fiil: I agree with you.",
+      json: { verdict: 'incorrect', score: 35, corrections: [{ from: "I'm agree", to: 'I agree' }], mood: 'oops' },
+    },
+  };
+  let busy = false;
+  async function runAI(kind) {
+    if (busy) return;
+    busy = true;
+    const d = AI[kind], user = $('#ai-user'), out = $('#ai-json');
+    user.textContent = d.user;
+    user.hidden = false;
+    popIn(user);
+    out.textContent = '…';
+    stage.set('listening', { hold: true }); press(moods, $('[data-mood="listening"]', moods));
+    say('', 'Dinliyorum…');
+    await sleep(650);
+    stage.set('thinking', { hold: true }); press(moods, $('[data-mood="thinking"]', moods));
+    say('', 'Bir saniye, düşünüyorum…');
+    await sleep(1150);
+    stage.set('talking', { hold: true }); press(moods, $('[data-mood="talking"]', moods));
+    bEn.hidden = true;
+    bTr.textContent = '';
+    for (const w of d.reply.split(/(\s+)/)) {
+      bTr.textContent += w;
+      if (w.trim()) await sleep(reduce.matches ? 0 : 55);
+    }
+    out.textContent = JSON.stringify(d.json, null, 2);
+    stage.set(d.json.mood);
+    press(moods, $(`[data-mood="${d.json.mood}"]`, moods));
+    d.json.mood === 'happy' ? sfx.ok() : sfx.bad();
+    busy = false;
+  }
+  $('#ai-good').addEventListener('click', () => runAI('good'));
+  $('#ai-bad').addEventListener('click', () => runAI('bad'));
+
+  setTimeout(() => { stage.set('wave'); press(moods, $('[data-mood="wave"]', moods)); }, 500);
+
+  /* ---------- Choices ---------- */
+  $$('.choices').forEach(group => {
+    const opts = $$('.choice', group);
+    opts.forEach(o => o.addEventListener('click', () => {
+      opts.forEach(x => x.setAttribute('aria-pressed', String(x === o)));
+      o.classList.remove('pop'); o.getBoundingClientRect(); o.classList.add('pop');
+      sfx.pop();
+    }));
+    group.addEventListener('keydown', (e) => {
+      const n = Number(e.key);
+      if (n >= 1 && n <= opts.length) { opts[n - 1].click(); opts[n - 1].focus(); }
+    });
+  });
+
+  /* ---------- Progress demo ---------- */
+  const bar = $('#demo-progress'), comboLabel = $('#combo-label');
+  let prog = 2, combo = 0;
+  const PMAX = 8;
+  const shine = (el) => { el.classList.remove('shine'); el.getBoundingClientRect(); el.classList.add('shine'); };
+  const shake = (el) => { el.classList.remove('shake'); el.getBoundingClientRect(); el.classList.add('shake'); };
+  const renderBar = () => bar.style.setProperty('--p', (prog / PMAX * 100) + '%');
+  $('#p-ok').addEventListener('click', () => {
+    prog = Math.min(PMAX, prog + 1);
+    combo += 1;
+    renderBar(); shine(bar); sfx.ok();
+    bar.classList.toggle('combo', combo >= 3);
+    comboLabel.classList.toggle('show', combo >= 3);
+    if (prog === PMAX) setTimeout(() => { prog = 2; combo = 0; renderBar(); bar.classList.remove('combo'); comboLabel.classList.remove('show'); }, 1400);
+  });
+  $('#p-bad').addEventListener('click', () => {
+    combo = 0;
+    bar.classList.remove('combo');
+    comboLabel.classList.remove('show');
+    shake(bar); sfx.bad();
+  });
+
+  /* ---------- Tea streak ---------- */
+  const tea = $('#tea'), teaN = $('#tea-n');
+  let streak = 12;
+  tea.addEventListener('click', () => {
+    streak += 1;
+    tea.setAttribute('aria-label', `Seri: ${streak} gün. Artırmak için dokun`);
+    const old = teaN.firstElementChild;
+    const next = document.createElement('span');
+    next.textContent = String(streak);
+    teaN.appendChild(next);
+    if (!reduce.matches) {
+      const opts = { duration: 420, easing: 'cubic-bezier(.34,1.4,.64,1)' };
+      old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], opts);
+      next.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], opts).onfinish = () => old.remove();
+    } else old.remove();
+    tea.classList.remove('steaming'); tea.getBoundingClientRect(); tea.classList.add('steaming');
+    sfx.ok();
+  });
+
+  /* ---------- Path ---------- */
+  const path = $('#path');
+  const HEX = 'M40 4 L76 25 L76 67 L40 88 L4 67 L4 25 Z';
+  const NODES = [
+    { dx: -20, y: 112, state: 'done' },
+    { dx: 52, y: 196, state: 'done' },
+    { dx: 6, y: 280, state: 'current' },
+    { dx: -64, y: 364, state: 'locked' },
+  ];
+  const nodeEls = NODES.map((n, i) => {
+    const el = document.createElement('div');
+    el.className = 'node';
+    el.dataset.state = n.state;
+    el.style.left = `calc(50% + ${n.dx}px - 40px)`;
+    el.style.top = n.y + 'px';
+    el.innerHTML = `
+      <button type="button" aria-label="Ders ${i + 1}">
+        <svg class="hex" viewBox="0 0 80 100" aria-hidden="true">
+          <defs><clipPath id="hc${i}"><path d="${HEX}"/></clipPath></defs>
+          <path class="ring" d="${HEX}"/>
+          <path class="lip" d="${HEX}" transform="translate(0 6)"/>
+          <g class="hex-in">
+            <path class="face" d="${HEX}"/>
+            <g clip-path="url(#hc${i})"><g class="rise"><g class="wx"><path class="honey" d="M-80 0 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V130 H-80 Z"/></g></g></g>
+            <path class="ic i-check" d="M26 47 L36 57 L55 37" fill="none" stroke="#0E2F35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="ic i-star" d="M40 29 l5.3 10.8 11.9 1.7 -8.6 8.4 2 11.8 -10.6 -5.6 -10.6 5.6 2 -11.8 -8.6 -8.4 11.9 -1.7 Z" fill="#0E2F35" stroke="#0E2F35" stroke-width="2" stroke-linejoin="round"/>
+            <g class="ic i-lock"><path d="M33 45 V40 a7 7 0 0 1 14 0 V45" fill="none" stroke="#B3C8C4" stroke-width="4.5"/><rect x="28.5" y="44" width="23" height="18" rx="5" fill="#B3C8C4"/></g>
+          </g>
+        </svg>
+      </button>`;
+    path.appendChild(el);
+    return el;
+  });
+  const miniHost = document.createElement('div');
+  miniHost.className = 'mini';
+  path.appendChild(miniHost);
+  const mini = new Bruno(miniHost, { outfit: 'dev' });
+  function placeMini(i) {
+    const n = NODES[i];
+    const side = n.dx > 0 ? -1 : 1;
+    miniHost.style.left = `calc(50% + ${n.dx + side * 78}px - 38px)`;
+    miniHost.style.top = (n.y + 2) + 'px';
+  }
+  placeMini(2);
+
+  function droplets(el) {
+    if (reduce.matches) return;
+    const r = el.getBoundingClientRect(), pr = path.getBoundingClientRect();
+    const cx = r.left - pr.left + 40, cy = r.top - pr.top + 44;
+    for (let k = 0; k < 7; k++) {
+      const d = document.createElement('span');
+      d.className = 'drop';
+      d.style.left = cx - 5 + 'px';
+      d.style.top = cy - 5 + 'px';
+      path.appendChild(d);
+      const a = (Math.PI * 2 * k) / 7 + Math.random() * 0.4;
+      const dist = 52 + Math.random() * 18;
+      d.animate([
+        { transform: 'translate(0,0) rotate(-45deg) scale(1)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * dist}px, ${Math.sin(a) * dist}px) rotate(-45deg) scale(.4)`, opacity: 0 },
+      ], { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => d.remove();
+    }
+  }
+
+  const finish = $('#finish');
+  let pathBusy = false;
+  finish.addEventListener('click', async () => {
+    if (pathBusy) return;
+    const i = NODES.findIndex(n => n.state === 'current');
+    if (i < 0) {
+      NODES.forEach((n, k) => { n.state = k < 2 ? 'done' : k === 2 ? 'current' : 'locked'; nodeEls[k].dataset.state = n.state; });
+      placeMini(2);
+      finish.textContent = 'Dersi bitir';
+      return;
+    }
+    pathBusy = true;
+    const el = nodeEls[i];
+    el.classList.add('is-filling');
+    tone(392, 0, 0.5, 'sine', 0.08); tone(523, 0.3, 0.5, 'sine', 0.08);
+    await sleep(reduce.matches ? 0 : 950);
+    NODES[i].state = 'done';
+    el.dataset.state = 'done';
+    el.classList.remove('is-filling');
+    el.classList.add('is-pop');
+    droplets(el);
+    sfx.win();
+    await sleep(450);
+    el.classList.remove('is-pop');
+    if (nodeEls[i + 1]) {
+      NODES[i + 1].state = 'current';
+      nodeEls[i + 1].dataset.state = 'current';
+      placeMini(i + 1);
+      setTimeout(() => mini.set('happy'), 300);
+    } else {
+      mini.set('happy');
+      finish.textContent = 'Baştan al';
+    }
+    pathBusy = false;
+  });
+
+  /* ---------- Lesson demo ---------- */
+  const phoneBruno = new Bruno($('#phone-bruno'), { outfit: 'dev' });
+  const answer = $('#answer'), bank = $('#bank'), check = $('#ph-check');
+  const sheet = $('#sheet'), hint = $('#ph-hint');
+  const phProg = $('#ph-progress'), heartsEl = $('#ph-hearts'), heartIc = $('#ph-heart');
+  const WORDS = ['today', 'I', 'a', 'meeting', 'have', 'the', 'blocker'];
+  const ACCEPT = ['i have a blocker today', 'today i have a blocker'];
+  const TARGET = 'I have a blocker today.';
+  let hearts = 5, checked = false;
+
+  const slots = WORDS.map((w) => {
+    const slot = document.createElement('span');
+    slot.className = 'slot';
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.textContent = w;
+    chip._slot = slot;
+    slot.appendChild(chip);
+    bank.appendChild(slot);
+    chip.addEventListener('click', () => moveChip(chip));
+    return slot;
+  });
+  const sizeSlots = () => slots.forEach(s => {
+    const c = s.firstElementChild || s._chip;
+    if (!c) return;
+    s._chip = c;
+    s.style.width = c.offsetWidth + 'px';
+    s.style.height = c.offsetHeight + 'px';
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(sizeSlots);
+
+  function flip(mutate) {
+    const chips = $$('.chip', $('#phone'));
+    const first = new Map(chips.map(c => [c, c.getBoundingClientRect()]));
+    mutate();
+    if (reduce.matches) return;
+    for (const c of chips) {
+      const a = first.get(c), b = c.getBoundingClientRect();
+      const dx = a.left - b.left, dy = a.top - b.top;
+      if (dx || dy) c.animate(
+        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+        { duration: 380, easing: 'cubic-bezier(.3,1.35,.5,1)' }
+      );
+    }
+  }
+  function syncCheck() {
+    const ready = answer.children.length > 0;
+    check.classList.toggle('btn--idle', !ready);
+  }
+  function moveChip(chip) {
+    if (checked) return;
+    flip(() => {
+      if (chip.parentElement === answer) chip._slot.appendChild(chip);
+      else answer.appendChild(chip);
+    });
+    sfx.pop();
+    syncCheck();
+  }
+
+  const ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="#0E2F35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_BAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
+
+  function doCheck() {
+    if (checked) return;
+    if (!answer.children.length) {
+      hint.classList.add('show');
+      setTimeout(() => hint.classList.remove('show'), 1600);
+      shake(check);
+      return;
+    }
+    checked = true;
+    const said = $$('.chip', answer).map(c => c.textContent).join(' ').toLowerCase();
+    const ok = ACCEPT.includes(said);
+    sheet.className = 'sheet ' + (ok ? 'ok' : 'bad');
+    $('#sheet-ic').innerHTML = ok ? ICON_OK : ICON_BAD;
+    const next = $('#sheet-next');
+    if (ok) {
+      $('#sheet-title').textContent = 'Harika!';
+      $('#sheet-text').innerHTML = 'Kısaca şöyle de denir: <span class="en-line" lang="en">I\'m blocked today.</span>';
+      next.className = 'btn';
+      next.textContent = 'Devam et';
+      phProg.style.setProperty('--p', '55%');
+      shine(phProg);
+      phoneBruno.set('happy');
+      sfx.ok();
+    } else {
+      $('#sheet-title').textContent = 'Doğru cevap:';
+      $('#sheet-text').innerHTML = '<span class="en-line" lang="en">I have a blocker today.</span><br>Zaman ifadesi (today) genelde cümlenin sonuna gelir.';
+      next.className = 'btn btn--danger';
+      next.textContent = 'Anladım';
+      shake(answer);
+      hearts = Math.max(0, hearts - 1);
+      heartsEl.textContent = String(hearts);
+      heartIc.classList.remove('heart-pop'); heartIc.getBoundingClientRect(); heartIc.classList.add('heart-pop');
+      phoneBruno.set('oops');
+      sfx.bad();
+    }
+    requestAnimationFrame(() => sheet.classList.add('show'));
+    setTimeout(() => next.focus({ preventScroll: true }), 300);
+  }
+  function resetLesson() {
+    sheet.classList.remove('show');
+    checked = false;
+    flip(() => { $$('.chip', answer).forEach(c => c._slot.appendChild(c)); });
+    phProg.style.setProperty('--p', '40%');
+    syncCheck();
+  }
+  check.addEventListener('click', doCheck);
+  $('#sheet-next').addEventListener('click', resetLesson);
+  $('#ph-skip').addEventListener('click', () => { if (!checked) { flip(() => {}); shake(answer); } });
+  $('#sheet-listen').addEventListener('click', () => speak(TARGET));
+  $('#phone').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.target.closest('.chip')) {
+      e.preventDefault();
+      checked ? resetLesson() : doCheck();
+    }
+    if (e.key === 'Backspace' && !checked) {
+      const last = answer.lastElementChild;
+      if (last) { e.preventDefault(); moveChip(last); }
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    document.documentElement.style.setProperty('--play', document.hidden ? 'paused' : 'running');
+  });
+})();
+</script>
+</body>
+</html>
